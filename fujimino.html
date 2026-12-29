@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふじみ野市のトランクルーム比較｜くらべ倉庫</title>
+<meta name="description" content="ふじみ野市のトランクルーム35施設を実払い額・1帖単価・6ヶ月総額で比較。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#21312a;background:#f4f7f4;line-height:1.6}
+a{color:#2e7d46}
+header{background:#2e7d46;color:#fff;padding:18px 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;color:#fff;text-decoration:none}
+header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{padding:16px 0 8px}
+.block{background:#fff;border:1px solid #dbe5dc;border-radius:10px;padding:16px;margin:0 0 16px}
+h1{font-size:22px;margin:0}
+h2{font-size:18px;border-left:5px solid #3e7c4f;padding-left:8px;margin:4px 0 10px}
+h3{font-size:15px;margin:12px 0 6px}
+.note{font-size:12px;color:#5a6b5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.citycard{display:block;background:#eef4ee;border:1px solid #cfe0d2;border-radius:10px;padding:12px;text-decoration:none;color:#21312a}
+.citycard b{font-size:16px;color:#2e7d46}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;font-size:14px}
+.filters label{display:flex;flex-direction:column;gap:2px}
+select,input[type=text]{font-size:16px;padding:6px;border:1px solid #b9cbbc;border-radius:6px;background:#fff}
+.card{border:1px solid #dbe5dc;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.card h3{margin:0 0 4px;font-size:16px}
+.meta{font-size:13px;color:#43564a}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.num{background:#eef4ee;border-radius:8px;padding:6px 10px;font-size:13px}
+.num b{display:block;font-size:16px;color:#2e7d46}
+table{border-collapse:collapse;width:100%;font-size:13px;overflow-x:auto;display:block}
+th,td{border:1px solid #dbe5dc;padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#eef4ee}
+.btn{display:inline-block;background:#2e7d46;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.sub{background:#fff;color:#2e7d46;border:1px solid #2e7d46}
+footer{background:#e8efe9;color:#43564a;font-size:12px;padding:16px 0;margin-top:8px}
+iframe.map{width:100%;height:300px;border:0;border-radius:10px}
+img.aff{max-width:100%;height:auto}
+@media(max-width:640px){h1{font-size:19px}.nums{gap:6px}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="index.html">くらべ倉庫</a>
+<p>トランクルーム・レンタル収納を「実払い額」で比べる比較サイト（埼玉県）</p></div></header>
+<main class="wrap">
+<section class="block"><h1>ふじみ野市のトランクルーム比較（35施設）</h1>
+<p class="note">実払い額は「料金下限＋ブランド標準の月額費目」の試算です。試算できないブランドは料金幅のみ表示します。最終確認日: 2026-12-29（出典: JAPANトランクルーム各市ページ等）</p>
+<p><a href="index.html">← 埼玉県トップへ</a></p>
+<div class="filters">
+<label>ブランド<select id="fBrand"><option value="">すべて</option><option>その他</option><option>オレンジコンテナ</option><option>キャメルストレージ</option><option>タウンボックス</option><option>ドッとあ～るコンテナ</option><option>ハローコンテナ</option><option>ハローストレージ</option><option>バイクガレージ</option><option>ブルーストレージ</option><option>ユアトランク</option><option>レンタル収納スペース蔵Rent</option><option>加瀬のトランクルーム</option><option>収納PiT</option></select></label>
+<label>屋内/屋外<select id="fType"><option value="">すべて</option><option>屋内</option><option>屋外</option></select></label>
+<label>並び替え<select id="fSort">
+<option value="actual">実払い額が安い順</option>
+<option value="perjo">1帖単価が安い順</option>
+<option value="six">6ヶ月総額が安い順</option>
+<option value="size">広い区画がある順</option>
+<option value="walk">駅から近い順</option>
+</select></label>
+<label><span>駅徒歩10分以内</span><input type="checkbox" id="fWalk"></label>
+<label><span>キーワード</span><input type="text" id="fKw" placeholder="施設名・住所・駅"></label>
+</div>
+<div id="cards"></div>
+<div style="margin:12px 0"><button class="btn" id="openCompare" type="button">比較表を見る（最大3施設）</button>
+<button class="btn sub" id="clearCompare" type="button">比較をクリア</button></div>
+<div id="drawer"></div>
+</section></main>
+<script>
+var DATA=[{"name": "ハローコンテナ大井中央", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市大井中央1-5-6", "st": "ふじみ野駅", "walk": "20", "type": "屋外", "pmin": "5199", "pmax": "34999", "m2min": "2.5", "m2max": "13.3", "actual": 5199.0, "perjo": 3368.952, "six": 31194.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-1"}, {"name": "ブルーストレージふじみ野市亀久保", "brand": "ブルーストレージ", "addr": "埼玉県ふじみ野市亀久保1670-8(隣地西側)", "st": "上福岡駅", "walk": "57", "type": "屋外", "pmin": "8800", "pmax": "27500", "m2min": "3.22", "m2max": "14.16", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-2"}, {"name": "ハローコンテナ大井", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市緑ケ丘１丁目1886-1", "st": "上福岡駅", "walk": "32", "type": "屋外", "pmin": "7000", "pmax": "28500", "m2min": "2.43", "m2max": "12.96", "actual": 7000.0, "perjo": 4666.666666666667, "six": 42000.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-3"}, {"name": "ハローコンテナ上福岡", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市北野１丁目3117-1", "st": "上福岡駅", "walk": "7", "type": "屋外", "pmin": "7000", "pmax": "29500", "m2min": "2.43", "m2max": "12.96", "actual": 7000.0, "perjo": 4666.666666666667, "six": 42000.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-4"}, {"name": "ドッとあ～るコンテナふじみ野市沢", "brand": "ドッとあ～るコンテナ", "addr": "埼玉県ふじみ野市市沢二丁目8-30", "st": "ふじみ野駅", "walk": "25", "type": "屋外", "pmin": "6600", "pmax": "36300", "m2min": "2.07", "m2max": "13.34", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-5"}, {"name": "キャメルストレージふじみ野大原", "brand": "キャメルストレージ", "addr": "埼玉県ふじみ野市大原2-5673-3", "st": "上福岡駅", "walk": "11", "type": "", "pmin": "3000", "pmax": "15500", "m2min": "0.85", "m2max": "3.1", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-6"}, {"name": "タウンボックスふじみ野大井", "brand": "タウンボックス", "addr": "埼玉県ふじみ野市大井９４５－１", "st": "ふじみ野駅", "walk": "24", "type": "", "pmin": "6600", "pmax": "22000", "m2min": "2.5", "m2max": "12.96", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-7"}, {"name": "ハローコンテナ長宮", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市長宮1-2-5", "st": "上福岡駅", "walk": "20", "type": "屋外", "pmin": "7000", "pmax": "25000", "m2min": "2.43", "m2max": "12.96", "actual": 7000.0, "perjo": 4666.666666666667, "six": 42000.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-8"}, {"name": "オレンジコンテナふじみ野苗間P-1", "brand": "オレンジコンテナ", "addr": "埼玉県ふじみ野市苗間1-13-37", "st": "ふじみ野駅", "walk": "9", "type": "屋外", "pmin": "3300", "pmax": "26950", "m2min": "0.82", "m2max": "6.6", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-9"}, {"name": "加瀬のトランクルームふじみ野市上福岡", "brand": "加瀬のトランクルーム", "addr": "埼玉県ふじみ野市上福岡1-11-1 市川ビル 2階", "st": "上福岡駅", "walk": "3", "type": "屋内", "pmin": "2200", "pmax": "31350", "m2min": "0.41", "m2max": "6.71", "actual": 2200.0, "perjo": 8692.68292682927, "six": 11000.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-10"}, {"name": "収納PiT 埼玉上福岡駅西店", "brand": "収納PiT", "addr": "埼玉県ふじみ野市上福岡6丁目2-7 上福岡サイクルパーク 2階", "st": "上福岡駅", "walk": "4", "type": "屋内", "pmin": "4180", "pmax": "28600", "m2min": "0.49", "m2max": "6.64", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-11"}, {"name": "オレンジコンテナふじみ野市ふじみ野Part1", "brand": "オレンジコンテナ", "addr": "埼玉県ふじみ野市ふじみ野2-1", "st": "ふじみ野駅", "walk": "18", "type": "屋外", "pmin": "3190", "pmax": "24750", "m2min": "0.82", "m2max": "6.6", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-12"}, {"name": "トランクルーム清見", "brand": "その他", "addr": "埼玉県ふじみ野市清見2-1-2", "st": "上福岡駅", "walk": "19", "type": "", "pmin": "3000", "pmax": "15000", "m2min": "0.81", "m2max": "3.24", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-13"}, {"name": "ハローコンテナうれし野2号店", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市大井2-14-7隣（東側）", "st": "ふじみ野駅", "walk": "20", "type": "屋外", "pmin": "5500", "pmax": "34100", "m2min": "1.4", "m2max": "13.3", "actual": 5500.0, "perjo": 6364.285714285716, "six": 33000.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-14"}, {"name": "ハローコンテナ西台2号", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市大井713-3隣（東側）", "st": "ふじみ野駅", "walk": "20", "type": "屋外", "pmin": "5280", "pmax": "30624", "m2min": "1.4", "m2max": "13.3", "actual": 5280.0, "perjo": 6109.714285714287, "six": 31680.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-15"}, {"name": "ハローコンテナふじみ野２店", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市本新田2-16隣（東側）", "st": "ふじみ野駅", "walk": "25", "type": "屋外", "pmin": "7920", "pmax": "10560", "m2min": "2.6", "m2max": "3.3", "actual": 7920.0, "perjo": 4934.7692307692305, "six": 47520.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-16"}, {"name": "ハローストレージふじみ野大井1", "brand": "ハローストレージ", "addr": "埼玉県ふじみ野市大井1-2-37", "st": "ふじみ野駅", "walk": "17", "type": "", "pmin": "4600", "pmax": "35700", "m2min": "1.32", "m2max": "13.2", "actual": 7680.0, "perjo": 9425.454545454546, "six": 55080.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-17"}, {"name": "ハローコンテナ鶴ケ岡店", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市鶴ケ岡2丁目26-26", "st": "上福岡駅", "walk": "17", "type": "屋外", "pmin": "8800", "pmax": "38500", "m2min": "2.6", "m2max": "13.3", "actual": 8800.0, "perjo": 5483.076923076923, "six": 52800.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-18"}, {"name": "ドッとあ～るコンテナふじみ野上福岡", "brand": "ドッとあ～るコンテナ", "addr": "埼玉県ふじみ野市鶴ケ舞２丁目７−１4", "st": "上福岡駅", "walk": "8", "type": "屋外", "pmin": "10450", "pmax": "36300", "m2min": "2.62", "m2max": "13.34", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-19"}, {"name": "ハローストレージふじみ野上福岡（コンテナ）", "brand": "ハローストレージ", "addr": "埼玉県ふじみ野市鶴ケ舞3-9-8", "st": "上福岡駅", "walk": "11", "type": "屋外", "pmin": "8600", "pmax": "37300", "m2min": "2.47", "m2max": "13.2", "actual": 11680.0, "perjo": 7660.566801619432, "six": 83080.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-20"}, {"name": "ハローコンテナ大井ふじみ野店", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市ふじみ野2-11-16 南側", "st": "ふじみ野駅", "walk": "14", "type": "屋外", "pmin": "7150", "pmax": "38500", "m2min": "2.6", "m2max": "13.3", "actual": 7150.0, "perjo": 4455.0, "six": 42900.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-21"}, {"name": "ハローコンテナ西台店", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市大井837-5隣（西側）", "st": "鶴瀬駅", "walk": "25", "type": "屋外", "pmin": "10560", "pmax": "34320", "m2min": "2.6", "m2max": "13.3", "actual": 10560.0, "perjo": 6579.692307692308, "six": 63360.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-22"}, {"name": "ハローストレージふじみ野", "brand": "ハローストレージ", "addr": "埼玉県ふじみ野市ふじみ野1-8-47", "st": "ふじみ野駅", "walk": "14", "type": "", "pmin": "2800", "pmax": "23700", "m2min": "0.82", "m2max": "6.6", "actual": 5880.0, "perjo": 11616.58536585366, "six": 42480.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-23"}, {"name": "ハローストレージふじみ野大井4", "brand": "ハローストレージ", "addr": "埼玉県ふじみ野市ふじみ野1-8-47", "st": "ふじみ野駅", "walk": "15", "type": "", "pmin": "5500", "pmax": "41600", "m2min": "1.98", "m2max": "16.17", "actual": 8580.0, "perjo": 7020.000000000001, "six": 61380.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-24"}, {"name": "ハローストレージふじみ野大井2", "brand": "ハローストレージ", "addr": "埼玉県ふじみ野市ふじみ野2-10", "st": "ふじみ野駅", "walk": "15", "type": "", "pmin": "5000", "pmax": "37100", "m2min": "2.47", "m2max": "13.2", "actual": 8080.0, "perjo": 5299.433198380567, "six": 57880.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-25"}, {"name": "ユアトランクふじみ野３丁目", "brand": "ユアトランク", "addr": "埼玉県ふじみ野市ふじみ野３-4-17（地番）", "st": "ふじみ野駅", "walk": "9", "type": "", "pmin": "9900", "pmax": "41800", "m2min": "3.22", "m2max": "8.0", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-26"}, {"name": "ハローストレージふじみ野上福岡", "brand": "ハローストレージ", "addr": "埼玉県ふじみ野市福岡中央一丁目7-22", "st": "上福岡駅", "walk": "11", "type": "屋外", "pmin": "4500", "pmax": "43200", "m2min": "0.99", "m2max": "8.76", "actual": 7580.0, "perjo": 12403.636363636366, "six": 54380.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-27"}, {"name": "ハローストレージふじみ野大井3", "brand": "ハローストレージ", "addr": "埼玉県ふじみ野市ふじみ野2-11-6", "st": "ふじみ野駅", "walk": "16", "type": "", "pmin": "5000", "pmax": "38700", "m2min": "2.47", "m2max": "13.2", "actual": 8080.0, "perjo": 5299.433198380567, "six": 57880.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-28"}, {"name": "ハローコンテナふじみ野", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市ふじみ野２丁目26-7", "st": "ふじみ野駅", "walk": "9", "type": "屋外", "pmin": "7000", "pmax": "25000", "m2min": "2.43", "m2max": "12.96", "actual": 7000.0, "perjo": 4666.666666666667, "six": 42000.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-29"}, {"name": "タウンボックスふじみ野大井武蔵野", "brand": "タウンボックス", "addr": "埼玉県ふじみ野市大井武蔵野３９８－３", "st": "上福岡駅", "walk": "41", "type": "", "pmin": "22000", "pmax": "22000", "m2min": "13.88", "m2max": "13.88", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-30"}, {"name": "ハローコンテナ苗間", "brand": "ハローコンテナ", "addr": "埼玉県ふじみ野市苗間617-14", "st": "ふじみ野駅", "walk": "14", "type": "屋外", "pmin": "10500", "pmax": "17000", "m2min": "4.37", "m2max": "6.48", "actual": 10500.0, "perjo": 3892.4485125858123, "six": 63000.0, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-31"}, {"name": "おおさわパーク駐車場付きトランクルーム", "brand": "その他", "addr": "埼玉県ふじみ野市苗間510-1", "st": "ふじみ野駅", "walk": "11", "type": "", "pmin": "22000", "pmax": "22000", "m2min": "9.6", "m2max": "9.6", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-32"}, {"name": "バイクガレージふじみ野２丁目店", "brand": "バイクガレージ", "addr": "埼玉県ふじみ野市ふじみ野2-4-18", "st": "ふじみ野駅", "walk": "15", "type": "", "pmin": "11000", "pmax": "11000", "m2min": "3.3", "m2max": "3.3", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-33"}, {"name": "レンタル収納スペース蔵Rentイオンタウンふじみ野2号店", "brand": "レンタル収納スペース蔵Rent", "addr": "埼玉県ふじみ野市福岡2-1-6 イオンタウンふじみ野", "st": "上福岡駅", "walk": "15", "type": "屋内", "pmin": "4378", "pmax": "18480", "m2min": "0.81", "m2max": "3.24", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-34"}, {"name": "レンタル倉庫上福岡", "brand": "その他", "addr": "埼玉県ふじみ野市西2-1-4", "st": "上福岡駅", "walk": "5", "type": "", "pmin": "44000", "pmax": "70000", "m2min": "32.4", "m2max": "64.8", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fujimino-city/", "slug": "facility-fujimino-35"}];
+var JO=1.62, cmp=[];
+function yen(n){return n==null?"—":Math.round(n).toLocaleString()+"円";}
+function jo(m2){return m2? (Math.round(m2/JO*10)/10)+"帖":"—";}
+function render(){
+ var brand=document.getElementById('fBrand').value, type=document.getElementById('fType').value,
+ walkOnly=document.getElementById('fWalk').checked, kw=document.getElementById('fKw').value.trim(),
+ sort=document.getElementById('fSort').value;
+ var list=DATA.filter(function(d){
+   if(brand&&d.brand!==brand)return false;
+   if(type&&d.type!==type)return false;
+   if(walkOnly&&!(d.walk!==""&&+d.walk<=10))return false;
+   if(kw&&((d.name+d.addr+d.st+d.brand).indexOf(kw)<0))return false;
+   return true;});
+ list.sort(function(a,b){
+   function v(d){ if(sort==="actual")return d.actual; if(sort==="perjo")return d.perjo; if(sort==="six")return d.six;
+     if(sort==="size")return d.m2max?-+d.m2max:null; if(sort==="walk")return d.walk===""?null:+d.walk; return d.actual; }
+   var x=v(a),y=v(b); if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1; return x-y;});
+ document.getElementById('cards').innerHTML=list.map(function(d,i){
+   return '<div class="card"><h3>'+(i+1)+'. '+d.name+'</h3>'
+   +'<div class="meta">'+d.brand+(d.type?'｜'+d.type+'型':'')+'｜'+d.addr+'<br>'
+   +(d.st?d.st+(d.walk?' 徒歩'+d.walk+'分':''):'')+'</div>'
+   +'<div class="nums">'
+   +'<span class="num">実払い額（月・目安）<b>'+yen(d.actual)+'</b></span>'
+   +'<span class="num">料金幅<b>'+yen(d.pmin?+d.pmin:null)+'〜'+yen(d.pmax?+d.pmax:null)+'</b></span>'
+   +'<span class="num">1帖単価<b>'+yen(d.perjo)+'</b></span>'
+   +'<span class="num">6ヶ月総額（目安）<b>'+yen(d.six)+'</b></span>'
+   +'<span class="num">広さ<b>'+(d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡（'+jo(d.m2max?+d.m2max:null)+'まで）</b></span>'
+   +'</div>'
+   +'<label><input type="checkbox" class="cmpbox" data-slug="'+d.slug+'" '+(cmp.indexOf(d.slug)>=0?'checked':'')+'> 比較に入れる</label> '
+   +'<a href="'+d.slug+'.html">施設の詳細を見る</a> '
+   +'<a href="'+d.src+'" target="_blank" rel="noopener">出典</a></div>';}).join('') || '<p>条件に合う施設がありません。</p>';
+ document.querySelectorAll('.cmpbox').forEach(function(b){b.addEventListener('change',function(){
+   if(b.checked){ if(cmp.length>=3){alert('比較は最大3施設までです');b.checked=false;return;} cmp.push(b.dataset.slug); }
+   else cmp=cmp.filter(function(s){return s!==b.dataset.slug;}); });});
+}
+['fBrand','fType','fSort','fWalk','fKw'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('clearCompare').addEventListener('click',function(){cmp=[];document.getElementById('drawer').innerHTML='';render();});
+document.getElementById('openCompare').addEventListener('click',function(){
+ if(!cmp.length){alert('比較に入れる施設を選んでください');return;}
+ var sel=DATA.filter(function(d){return cmp.indexOf(d.slug)>=0;});
+ var rows=[['施設名'].concat(sel.map(function(d){return d.name;})),
+ ['実払い額（月・目安）'].concat(sel.map(function(d){return yen(d.actual);})),
+ ['料金幅'].concat(sel.map(function(d){return yen(+d.pmin)+'〜'+yen(+d.pmax);})),
+ ['1帖単価'].concat(sel.map(function(d){return yen(d.perjo);})),
+ ['6ヶ月総額（目安）'].concat(sel.map(function(d){return yen(d.six);})),
+ ['広さ'].concat(sel.map(function(d){return (d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡';})),
+ ['最寄り駅'].concat(sel.map(function(d){return d.st+(d.walk?' 徒歩'+d.walk+'分':'');})),
+ ['住所'].concat(sel.map(function(d){return d.addr;}))];
+ document.getElementById('drawer').innerHTML='<h3>比較表</h3><table>'+rows.map(function(r){return '<tr>'+r.map(function(c,j){return j===0?'<th>'+c+'</th>':'<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+});
+render();
+</script>
+
+<footer><div class="wrap">
+<p>料金は税込表示。1帖＝1.62㎡で換算した目安です。実払い額・6ヶ月総額はブランド標準の費目で試算した目安で、実際の金額は区画・キャンペーンで変わります。空き状況・料金は変わるため、契約前に必ず各社の公式サイトで最新の見積もりを確認してください。掲載順位は実払い額等の客観条件のみで決めています（PR）。</p>
+<p>運営: くらべ倉庫</p>
+</div></footer></body></html>

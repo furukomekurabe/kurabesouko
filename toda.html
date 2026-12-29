@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戸田市のトランクルーム比較｜くらべ倉庫</title>
+<meta name="description" content="戸田市のトランクルーム37施設を実払い額・1帖単価・6ヶ月総額で比較。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#21312a;background:#f4f7f4;line-height:1.6}
+a{color:#2e7d46}
+header{background:#2e7d46;color:#fff;padding:18px 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;color:#fff;text-decoration:none}
+header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{padding:16px 0 8px}
+.block{background:#fff;border:1px solid #dbe5dc;border-radius:10px;padding:16px;margin:0 0 16px}
+h1{font-size:22px;margin:0}
+h2{font-size:18px;border-left:5px solid #3e7c4f;padding-left:8px;margin:4px 0 10px}
+h3{font-size:15px;margin:12px 0 6px}
+.note{font-size:12px;color:#5a6b5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.citycard{display:block;background:#eef4ee;border:1px solid #cfe0d2;border-radius:10px;padding:12px;text-decoration:none;color:#21312a}
+.citycard b{font-size:16px;color:#2e7d46}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;font-size:14px}
+.filters label{display:flex;flex-direction:column;gap:2px}
+select,input[type=text]{font-size:16px;padding:6px;border:1px solid #b9cbbc;border-radius:6px;background:#fff}
+.card{border:1px solid #dbe5dc;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.card h3{margin:0 0 4px;font-size:16px}
+.meta{font-size:13px;color:#43564a}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.num{background:#eef4ee;border-radius:8px;padding:6px 10px;font-size:13px}
+.num b{display:block;font-size:16px;color:#2e7d46}
+table{border-collapse:collapse;width:100%;font-size:13px;overflow-x:auto;display:block}
+th,td{border:1px solid #dbe5dc;padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#eef4ee}
+.btn{display:inline-block;background:#2e7d46;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.sub{background:#fff;color:#2e7d46;border:1px solid #2e7d46}
+footer{background:#e8efe9;color:#43564a;font-size:12px;padding:16px 0;margin-top:8px}
+iframe.map{width:100%;height:300px;border:0;border-radius:10px}
+img.aff{max-width:100%;height:auto}
+@media(max-width:640px){h1{font-size:19px}.nums{gap:6px}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="index.html">くらべ倉庫</a>
+<p>トランクルーム・レンタル収納を「実払い額」で比べる比較サイト（埼玉県）</p></div></header>
+<main class="wrap">
+<section class="block"><h1>戸田市のトランクルーム比較（37施設）</h1>
+<p class="note">実払い額は「料金下限＋ブランド標準の月額費目」の試算です。試算できないブランドは料金幅のみ表示します。最終確認日: 2026-12-29（出典: JAPANトランクルーム各市ページ等）</p>
+<p><a href="index.html">← 埼玉県トップへ</a></p>
+<div class="filters">
+<label>ブランド<select id="fBrand"><option value="">すべて</option><option>BIG BOX</option><option>SenkaQ</option><option>その他</option><option>オトクラ</option><option>スペラボ</option><option>デリバリートランク</option><option>トランクデイズ</option><option>トーリクレンタルボックス</option><option>ハローコンテナ</option><option>ハローストレージ</option><option>ルートストレージ</option><option>加瀬のレンタルボックス</option><option>押入れ産業</option></select></label>
+<label>屋内/屋外<select id="fType"><option value="">すべて</option><option>屋内</option><option>屋外</option></select></label>
+<label>並び替え<select id="fSort">
+<option value="actual">実払い額が安い順</option>
+<option value="perjo">1帖単価が安い順</option>
+<option value="six">6ヶ月総額が安い順</option>
+<option value="size">広い区画がある順</option>
+<option value="walk">駅から近い順</option>
+</select></label>
+<label><span>駅徒歩10分以内</span><input type="checkbox" id="fWalk"></label>
+<label><span>キーワード</span><input type="text" id="fKw" placeholder="施設名・住所・駅"></label>
+</div>
+<div id="cards"></div>
+<div style="margin:12px 0"><button class="btn" id="openCompare" type="button">比較表を見る（最大3施設）</button>
+<button class="btn sub" id="clearCompare" type="button">比較をクリア</button></div>
+<div id="drawer"></div>
+</section></main>
+<script>
+var DATA=[{"name": "SenkaQトランクルーム笹目南町店", "brand": "SenkaQ", "addr": "埼玉県戸田市笹目南町38-16", "st": "戸田駅", "walk": "25", "type": "屋内", "pmin": "2300", "pmax": "24000", "m2min": "0.63", "m2max": "4.08", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-1"}, {"name": "ハローコンテナ戸田駅前店", "brand": "ハローコンテナ", "addr": "埼玉県戸田市大字新曽730隣（北側）", "st": "戸田駅", "walk": "3", "type": "屋外", "pmin": "6600", "pmax": "14300", "m2min": "2.5", "m2max": "3.3", "actual": 6600.0, "perjo": 4276.8, "six": 39600.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-2"}, {"name": "ハローストレージ戸田美女木", "brand": "ハローストレージ", "addr": "埼玉県戸田市美女木二丁目25-7", "st": "西浦和駅", "walk": "25", "type": "", "pmin": "8300", "pmax": "80100", "m2min": "1.48", "m2max": "12.54", "actual": 11380.0, "perjo": 12456.486486486487, "six": 80980.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-3"}, {"name": "ハローコンテナ戸田早瀬店", "brand": "ハローコンテナ", "addr": "埼玉県戸田市早瀬2-26-16隣（北側）", "st": "戸田公園駅", "walk": "35", "type": "屋外", "pmin": "6600", "pmax": "14520", "m2min": "2.5", "m2max": "3.3", "actual": 6600.0, "perjo": 4276.8, "six": 39600.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-4"}, {"name": "ハローコンテナ戸田美笹店", "brand": "ハローコンテナ", "addr": "埼玉県戸田市笹目5-14-3", "st": "北戸田駅", "walk": "32", "type": "屋外", "pmin": "8800", "pmax": "12100", "m2min": "2.6", "m2max": "3.3", "actual": 8800.0, "perjo": 5483.076923076923, "six": 52800.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-5"}, {"name": "ハローコンテナ戸田駅前2号店", "brand": "ハローコンテナ", "addr": "埼玉県戸田市新曽889-2隣（南側）", "st": "戸田駅", "walk": "3", "type": "屋外", "pmin": "6600", "pmax": "14300", "m2min": "2.5", "m2max": "3.3", "actual": 6600.0, "perjo": 4276.8, "six": 39600.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-6"}, {"name": "ハローストレージ戸田笹目南", "brand": "ハローストレージ", "addr": "埼玉県戸田市笹目南町1190番1", "st": "戸田駅", "walk": "50", "type": "", "pmin": "7900", "pmax": "45900", "m2min": "2.44", "m2max": "12.63", "actual": 10980.0, "perjo": 7290.000000000001, "six": 78180.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-7"}, {"name": "ハローストレージ北戸田2", "brand": "ハローストレージ", "addr": "埼玉県戸田市新曽2274番2の一部", "st": "北戸田駅", "walk": "10", "type": "", "pmin": "8000", "pmax": "46800", "m2min": "2.44", "m2max": "12.62", "actual": 11080.0, "perjo": 7356.393442622952, "six": 78880.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-8"}, {"name": "ハローストレージ戸田美女木3", "brand": "ハローストレージ", "addr": "埼玉県戸田市美女木２丁目２４−１１", "st": "西浦和駅", "walk": "29", "type": "", "pmin": "5400", "pmax": "60200", "m2min": "0.99", "m2max": "10.20", "actual": 8480.0, "perjo": 13876.363636363638, "six": 60680.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-9"}, {"name": "ハローストレージ戸田笹目4", "brand": "ハローストレージ", "addr": "埼玉県戸田市笹目八丁目10番2", "st": "西高島平駅", "walk": "25", "type": "", "pmin": "6600", "pmax": "41900", "m2min": "2.37", "m2max": "12.19", "actual": 9680.0, "perjo": 6616.708860759493, "six": 69080.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-10"}, {"name": "加瀬のトランクルーム 戸田市美女木", "brand": "加瀬のレンタルボックス", "addr": "埼玉県戸田市美女木１－２１－５ ２階", "st": "武蔵浦和駅", "walk": "", "type": "屋内", "pmin": "3850", "pmax": "26950", "m2min": "0.64", "m2max": "4.37", "actual": 3850.0, "perjo": 9745.3125, "six": 19250.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-11"}, {"name": "押入れ産業 戸田店", "brand": "押入れ産業", "addr": "埼玉県戸田市早瀬1-24-1", "st": "西高島平駅", "walk": "20", "type": "", "pmin": "9900", "pmax": "19800", "m2min": "1.56", "m2max": "3.7", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-12"}, {"name": "ハローコンテナ戸田駅前３号店", "brand": "ハローコンテナ", "addr": "埼玉県戸田市上戸田37隣（東側）", "st": "戸田駅", "walk": "5", "type": "屋外", "pmin": "10450", "pmax": "40920", "m2min": "2.6", "m2max": "13.3", "actual": 10450.0, "perjo": 6511.153846153846, "six": 62700.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-13"}, {"name": "ハローストレージ戸田笹目3", "brand": "ハローストレージ", "addr": "埼玉県戸田市笹目5丁目5-2の北側", "st": "戸田駅", "walk": "45", "type": "", "pmin": "7500", "pmax": "40600", "m2min": "2.44", "m2max": "12.63", "actual": 10580.0, "perjo": 7024.426229508198, "six": 75380.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-14"}, {"name": "加瀬のトランクルーム戸田市美女木２", "brand": "加瀬のレンタルボックス", "addr": "埼玉県戸田市美女木１－３２－１７ １階", "st": "武蔵浦和駅", "walk": "", "type": "屋内", "pmin": "5500", "pmax": "67100", "m2min": "0.81", "m2max": "10.13", "actual": 5500.0, "perjo": 11000.0, "six": 27500.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-15"}, {"name": "ハローコンテナ戸田笹目店", "brand": "ハローコンテナ", "addr": "埼玉県戸田市笹目3-18-26", "st": "戸田駅", "walk": "26", "type": "屋外", "pmin": "6600", "pmax": "13310", "m2min": "1.9", "m2max": "3.3", "actual": 6600.0, "perjo": 5627.368421052633, "six": 39600.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-16"}, {"name": "スペラボ 戸田公園中央通り", "brand": "スペラボ", "addr": "埼玉県戸田市下戸田1-7-16 ダイヤメゾン戸田公園 2階 2-7号室", "st": "戸田公園駅", "walk": "15", "type": "屋内", "pmin": "3000", "pmax": "17000", "m2min": "0.41", "m2max": "3.24", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-17"}, {"name": "スペラボ 戸田公園", "brand": "スペラボ", "addr": "埼玉県戸田市川岸2-3-1 プラザUSA戸田公園 1F", "st": "戸田公園駅", "walk": "12", "type": "屋内", "pmin": "3900", "pmax": "37900", "m2min": "0.43", "m2max": "8.03", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-18"}, {"name": "戸田市本町ルートストレージ", "brand": "ルートストレージ", "addr": "埼玉県戸田市本町3-15-30", "st": "戸田公園駅", "walk": "5", "type": "屋内", "pmin": "4950", "pmax": "12100", "m2min": "1.72", "m2max": "3.07", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-19"}, {"name": "ハローコンテナ美女木JCT店", "brand": "ハローコンテナ", "addr": "埼玉県戸田市美女木6-12-3", "st": "北戸田駅", "walk": "30", "type": "屋外", "pmin": "9900", "pmax": "13200", "m2min": "2.6", "m2max": "3.3", "actual": 9900.0, "perjo": 6168.461538461538, "six": 59400.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-20"}, {"name": "オトクラ戸田店", "brand": "オトクラ", "addr": "埼玉県戸田市早瀬1-24-1", "st": "西高島平駅", "walk": "20", "type": "", "pmin": "7700", "pmax": "7700", "m2min": "3.9", "m2max": "3.9", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-21"}, {"name": "戸田市新曽ルートストレージ", "brand": "ルートストレージ", "addr": "埼玉県戸田市新曽街区番号56画地5.6【仮換地】ナビ等は新曽1953-1（の北側）", "st": "北戸田駅", "walk": "7", "type": "屋内", "pmin": "12430", "pmax": "18370", "m2min": "2.0", "m2max": "3.0", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-22"}, {"name": "笹目５丁目ルートストレージ", "brand": "ルートストレージ", "addr": "埼玉県戸田市笹目5-27-5", "st": "北戸田駅", "walk": "5", "type": "屋内", "pmin": "4950", "pmax": "11550", "m2min": "1.31", "m2max": "3.08", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-23"}, {"name": "ハローストレージ戸田笹目（旧名:戸田）", "brand": "ハローストレージ", "addr": "埼玉県戸田市笹目5-7-12", "st": "戸田駅", "walk": "50", "type": "", "pmin": "13000", "pmax": "47800", "m2min": "2.47", "m2max": "13.2", "actual": 16080.0, "perjo": 10546.396761133603, "six": 113880.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-24"}, {"name": "戸田駅前ルートストレージ", "brand": "ルートストレージ", "addr": "埼玉県戸田市新曽124-2", "st": "戸田駅", "walk": "5", "type": "屋内", "pmin": "8140", "pmax": "16060", "m2min": "1.78", "m2max": "3.92", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-25"}, {"name": "ハローストレージ北戸田", "brand": "ハローストレージ", "addr": "埼玉県戸田市新曽1292-4", "st": "北戸田駅", "walk": "11", "type": "", "pmin": "5800", "pmax": "41900", "m2min": "1.32", "m2max": "13.2", "actual": 8880.0, "perjo": 10898.181818181818, "six": 63480.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-26"}, {"name": "トランクデイズ物置 戸田公園", "brand": "トランクデイズ", "addr": "埼玉県戸田市本町1丁目5", "st": "戸田公園駅", "walk": "7", "type": "屋外", "pmin": "7700", "pmax": "14300", "m2min": "1.78", "m2max": "2.75", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-27"}, {"name": "BIG BOX 戸田・新曽店", "brand": "BIG BOX", "addr": "埼玉県戸田市大字新曽1880-1", "st": "戸田駅", "walk": "10", "type": "屋外", "pmin": "6050", "pmax": "36300", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-28"}, {"name": "ハローストレージ戸田笹目2（旧名:戸田2）", "brand": "ハローストレージ", "addr": "埼玉県戸田市笹目2丁目15-11", "st": "戸田駅", "walk": "25", "type": "", "pmin": "9200", "pmax": "41900", "m2min": "1.98", "m2max": "13.2", "actual": 12280.0, "perjo": 10047.272727272728, "six": 87280.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-29"}, {"name": "ハローストレージ戸田美女木1（コンテナ）", "brand": "ハローストレージ", "addr": "埼玉県戸田市美女木1-2-2", "st": "武蔵浦和駅", "walk": "23", "type": "屋外", "pmin": "7000", "pmax": "43200", "m2min": "2.47", "m2max": "13.2", "actual": 10080.0, "perjo": 6611.174089068825, "six": 71880.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-30"}, {"name": "デリバリートランク 戸田", "brand": "デリバリートランク", "addr": "埼玉県戸田市早瀬1-23-11", "st": "戸田公園駅", "walk": "39", "type": "", "pmin": "360", "pmax": "3600", "m2min": "0.25", "m2max": "1.2", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-31"}, {"name": "川岸納戸", "brand": "その他", "addr": "埼玉県戸田市川岸3丁目", "st": "戸田公園駅", "walk": "9", "type": "", "pmin": "8800", "pmax": "8800", "m2min": "3.38", "m2max": "3.38", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-32"}, {"name": "ハローストレージ戸田新曽南（旧名:戸田3）", "brand": "ハローストレージ", "addr": "埼玉県戸田市新曽南2-2-12", "st": "戸田駅", "walk": "14", "type": "", "pmin": "9200", "pmax": "41900", "m2min": "1.98", "m2max": "13.2", "actual": 12280.0, "perjo": 10047.272727272728, "six": 87280.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-33"}, {"name": "BIG BOX 戸田・北戸田店", "brand": "BIG BOX", "addr": "埼玉県戸田市新曽第一土地区画整理事業地内14街区-5区画", "st": "北戸田駅", "walk": "3", "type": "屋外", "pmin": "6380", "pmax": "36300", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-34"}, {"name": "ハローストレージ戸田公園2", "brand": "ハローストレージ", "addr": "埼玉県戸田市川岸1-7-7", "st": "戸田公園駅", "walk": "16", "type": "", "pmin": "7600", "pmax": "44100", "m2min": "2.47", "m2max": "13.2", "actual": 10680.0, "perjo": 7004.6963562753035, "six": 76080.0, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-35"}, {"name": "トーリクレンタルボックス 戸田新曽ヤード", "brand": "トーリクレンタルボックス", "addr": "埼玉県戸田市新曽1624-1", "st": "北戸田駅", "walk": "10", "type": "屋外", "pmin": "8800", "pmax": "38500", "m2min": "2.99", "m2max": "12.96", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-36"}, {"name": "北戸田ルートストレージ", "brand": "ルートストレージ", "addr": "埼玉県戸田市大字新曽1491-2", "st": "北戸田駅", "walk": "7", "type": "屋内", "pmin": "11330", "pmax": "13970", "m2min": "2.23", "m2max": "3.05", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/toda-city/", "slug": "facility-toda-37"}];
+var JO=1.62, cmp=[];
+function yen(n){return n==null?"—":Math.round(n).toLocaleString()+"円";}
+function jo(m2){return m2? (Math.round(m2/JO*10)/10)+"帖":"—";}
+function render(){
+ var brand=document.getElementById('fBrand').value, type=document.getElementById('fType').value,
+ walkOnly=document.getElementById('fWalk').checked, kw=document.getElementById('fKw').value.trim(),
+ sort=document.getElementById('fSort').value;
+ var list=DATA.filter(function(d){
+   if(brand&&d.brand!==brand)return false;
+   if(type&&d.type!==type)return false;
+   if(walkOnly&&!(d.walk!==""&&+d.walk<=10))return false;
+   if(kw&&((d.name+d.addr+d.st+d.brand).indexOf(kw)<0))return false;
+   return true;});
+ list.sort(function(a,b){
+   function v(d){ if(sort==="actual")return d.actual; if(sort==="perjo")return d.perjo; if(sort==="six")return d.six;
+     if(sort==="size")return d.m2max?-+d.m2max:null; if(sort==="walk")return d.walk===""?null:+d.walk; return d.actual; }
+   var x=v(a),y=v(b); if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1; return x-y;});
+ document.getElementById('cards').innerHTML=list.map(function(d,i){
+   return '<div class="card"><h3>'+(i+1)+'. '+d.name+'</h3>'
+   +'<div class="meta">'+d.brand+(d.type?'｜'+d.type+'型':'')+'｜'+d.addr+'<br>'
+   +(d.st?d.st+(d.walk?' 徒歩'+d.walk+'分':''):'')+'</div>'
+   +'<div class="nums">'
+   +'<span class="num">実払い額（月・目安）<b>'+yen(d.actual)+'</b></span>'
+   +'<span class="num">料金幅<b>'+yen(d.pmin?+d.pmin:null)+'〜'+yen(d.pmax?+d.pmax:null)+'</b></span>'
+   +'<span class="num">1帖単価<b>'+yen(d.perjo)+'</b></span>'
+   +'<span class="num">6ヶ月総額（目安）<b>'+yen(d.six)+'</b></span>'
+   +'<span class="num">広さ<b>'+(d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡（'+jo(d.m2max?+d.m2max:null)+'まで）</b></span>'
+   +'</div>'
+   +'<label><input type="checkbox" class="cmpbox" data-slug="'+d.slug+'" '+(cmp.indexOf(d.slug)>=0?'checked':'')+'> 比較に入れる</label> '
+   +'<a href="'+d.slug+'.html">施設の詳細を見る</a> '
+   +'<a href="'+d.src+'" target="_blank" rel="noopener">出典</a></div>';}).join('') || '<p>条件に合う施設がありません。</p>';
+ document.querySelectorAll('.cmpbox').forEach(function(b){b.addEventListener('change',function(){
+   if(b.checked){ if(cmp.length>=3){alert('比較は最大3施設までです');b.checked=false;return;} cmp.push(b.dataset.slug); }
+   else cmp=cmp.filter(function(s){return s!==b.dataset.slug;}); });});
+}
+['fBrand','fType','fSort','fWalk','fKw'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('clearCompare').addEventListener('click',function(){cmp=[];document.getElementById('drawer').innerHTML='';render();});
+document.getElementById('openCompare').addEventListener('click',function(){
+ if(!cmp.length){alert('比較に入れる施設を選んでください');return;}
+ var sel=DATA.filter(function(d){return cmp.indexOf(d.slug)>=0;});
+ var rows=[['施設名'].concat(sel.map(function(d){return d.name;})),
+ ['実払い額（月・目安）'].concat(sel.map(function(d){return yen(d.actual);})),
+ ['料金幅'].concat(sel.map(function(d){return yen(+d.pmin)+'〜'+yen(+d.pmax);})),
+ ['1帖単価'].concat(sel.map(function(d){return yen(d.perjo);})),
+ ['6ヶ月総額（目安）'].concat(sel.map(function(d){return yen(d.six);})),
+ ['広さ'].concat(sel.map(function(d){return (d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡';})),
+ ['最寄り駅'].concat(sel.map(function(d){return d.st+(d.walk?' 徒歩'+d.walk+'分':'');})),
+ ['住所'].concat(sel.map(function(d){return d.addr;}))];
+ document.getElementById('drawer').innerHTML='<h3>比較表</h3><table>'+rows.map(function(r){return '<tr>'+r.map(function(c,j){return j===0?'<th>'+c+'</th>':'<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+});
+render();
+</script>
+
+<footer><div class="wrap">
+<p>料金は税込表示。1帖＝1.62㎡で換算した目安です。実払い額・6ヶ月総額はブランド標準の費目で試算した目安で、実際の金額は区画・キャンペーンで変わります。空き状況・料金は変わるため、契約前に必ず各社の公式サイトで最新の見積もりを確認してください。掲載順位は実払い額等の客観条件のみで決めています（PR）。</p>
+<p>運営: くらべ倉庫</p>
+</div></footer></body></html>
