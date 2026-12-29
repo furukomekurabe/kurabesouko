@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上尾市のトランクルーム比較｜くらべ倉庫</title>
+<meta name="description" content="上尾市のトランクルーム48施設を実払い額・1帖単価・6ヶ月総額で比較。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#21312a;background:#f4f7f4;line-height:1.6}
+a{color:#2e7d46}
+header{background:#2e7d46;color:#fff;padding:18px 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;color:#fff;text-decoration:none}
+header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{padding:16px 0 8px}
+.block{background:#fff;border:1px solid #dbe5dc;border-radius:10px;padding:16px;margin:0 0 16px}
+h1{font-size:22px;margin:0}
+h2{font-size:18px;border-left:5px solid #3e7c4f;padding-left:8px;margin:4px 0 10px}
+h3{font-size:15px;margin:12px 0 6px}
+.note{font-size:12px;color:#5a6b5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.citycard{display:block;background:#eef4ee;border:1px solid #cfe0d2;border-radius:10px;padding:12px;text-decoration:none;color:#21312a}
+.citycard b{font-size:16px;color:#2e7d46}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;font-size:14px}
+.filters label{display:flex;flex-direction:column;gap:2px}
+select,input[type=text]{font-size:16px;padding:6px;border:1px solid #b9cbbc;border-radius:6px;background:#fff}
+.card{border:1px solid #dbe5dc;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.card h3{margin:0 0 4px;font-size:16px}
+.meta{font-size:13px;color:#43564a}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.num{background:#eef4ee;border-radius:8px;padding:6px 10px;font-size:13px}
+.num b{display:block;font-size:16px;color:#2e7d46}
+table{border-collapse:collapse;width:100%;font-size:13px;overflow-x:auto;display:block}
+th,td{border:1px solid #dbe5dc;padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#eef4ee}
+.btn{display:inline-block;background:#2e7d46;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.sub{background:#fff;color:#2e7d46;border:1px solid #2e7d46}
+footer{background:#e8efe9;color:#43564a;font-size:12px;padding:16px 0;margin-top:8px}
+iframe.map{width:100%;height:300px;border:0;border-radius:10px}
+img.aff{max-width:100%;height:auto}
+@media(max-width:640px){h1{font-size:19px}.nums{gap:6px}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="index.html">くらべ倉庫</a>
+<p>トランクルーム・レンタル収納を「実払い額」で比べる比較サイト（埼玉県）</p></div></header>
+<main class="wrap">
+<section class="block"><h1>上尾市のトランクルーム比較（48施設）</h1>
+<p class="note">実払い額は「料金下限＋ブランド標準の月額費目」の試算です。試算できないブランドは料金幅のみ表示します。最終確認日: 2026-12-29（出典: JAPANトランクルーム各市ページ等）</p>
+<p><a href="index.html">← 埼玉県トップへ</a></p>
+<div class="filters">
+<label>ブランド<select id="fBrand"><option value="">すべて</option><option>BIG BOX</option><option>その他</option><option>イナバボックス</option><option>オレンジコンテナ</option><option>スペラボ</option><option>トランクデイズ</option><option>トーリクレンタルボックス</option><option>ドッとあ～るコンテナ</option><option>ハローコンテナ</option><option>ハローストレージ</option><option>バイクストレージ</option><option>収納PiT</option></select></label>
+<label>屋内/屋外<select id="fType"><option value="">すべて</option><option>屋内</option><option>屋外</option></select></label>
+<label>並び替え<select id="fSort">
+<option value="actual">実払い額が安い順</option>
+<option value="perjo">1帖単価が安い順</option>
+<option value="six">6ヶ月総額が安い順</option>
+<option value="size">広い区画がある順</option>
+<option value="walk">駅から近い順</option>
+</select></label>
+<label><span>駅徒歩10分以内</span><input type="checkbox" id="fWalk"></label>
+<label><span>キーワード</span><input type="text" id="fKw" placeholder="施設名・住所・駅"></label>
+</div>
+<div id="cards"></div>
+<div style="margin:12px 0"><button class="btn" id="openCompare" type="button">比較表を見る（最大3施設）</button>
+<button class="btn sub" id="clearCompare" type="button">比較をクリア</button></div>
+<div id="drawer"></div>
+</section></main>
+<script>
+var DATA=[{"name": "ハローコンテナ上尾村3号", "brand": "ハローコンテナ", "addr": "埼玉県上尾市上尾村782-4", "st": "上尾駅", "walk": "33", "type": "屋外", "pmin": "8000", "pmax": "28000", "m2min": "3.3", "m2max": "13.3", "actual": 8000.0, "perjo": 3927.272727272728, "six": 48000.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-1"}, {"name": "ハロー・ストレージ上尾エクセル市役所南１００Ｍ", "brand": "その他", "addr": "埼玉県上尾市仲町２丁目１０", "st": "上尾駅", "walk": "8", "type": "屋外", "pmin": "6039", "pmax": "32120", "m2min": "2.6", "m2max": "13.2", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-2"}, {"name": "オレンジコンテナ上尾Part1", "brand": "オレンジコンテナ", "addr": "埼玉県上尾市中新井322", "st": "宮原駅", "walk": "38", "type": "屋外", "pmin": "1540", "pmax": "33880", "m2min": "1.3", "m2max": "13.2", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-3"}, {"name": "収納PiT　埼玉上尾駅東店", "brand": "収納PiT", "addr": "埼玉県上尾市仲町1-2-15 吉沢ビル 2階", "st": "上尾駅", "walk": "6", "type": "屋内", "pmin": "1760", "pmax": "21010", "m2min": "0.32", "m2max": "7.78", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-4"}, {"name": "ハローストレージ東大宮上尾", "brand": "ハローストレージ", "addr": "埼玉県上尾市原市706", "st": "原市駅", "walk": "4", "type": "屋外", "pmin": "4200", "pmax": "32200", "m2min": "1.98", "m2max": "17.0", "actual": 7280.0, "perjo": 5956.363636363637, "six": 52280.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-5"}, {"name": "スペラボ　ショーサンプラザ上尾2号", "brand": "スペラボ", "addr": "埼玉県上尾市谷津2丁目1-1 ショーサンプラザ上尾 3F", "st": "上尾駅", "walk": "1", "type": "屋内", "pmin": "2900", "pmax": "43900", "m2min": "0.3", "m2max": "6.01", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-6"}, {"name": "スペラボ　北上尾中妻", "brand": "スペラボ", "addr": "埼玉県上尾市中妻5-11-1 パークランドマンション 1F", "st": "北上尾駅", "walk": "13", "type": "屋内", "pmin": "3500", "pmax": "19700", "m2min": "0.38", "m2max": "3.05", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-7"}, {"name": "ハローコンテナ上尾村2号", "brand": "ハローコンテナ", "addr": "埼玉県上尾市上尾村782-4", "st": "上尾駅", "walk": "33", "type": "屋外", "pmin": "5400", "pmax": "22400", "m2min": "2.6", "m2max": "13.3", "actual": 5400.0, "perjo": 3364.6153846153848, "six": 32400.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-8"}, {"name": "ハローコンテナ上尾大谷", "brand": "ハローコンテナ", "addr": "埼玉県上尾市大谷本郷877", "st": "上尾駅", "walk": "25", "type": "屋外", "pmin": "9900", "pmax": "33000", "m2min": "2.43", "m2max": "12.96", "actual": 9900.0, "perjo": 6600.0, "six": 59400.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-9"}, {"name": "ハローコンテナ上尾大谷パート2", "brand": "ハローコンテナ", "addr": "埼玉県上尾市大谷本郷949", "st": "上尾駅", "walk": "", "type": "屋外", "pmin": "11000", "pmax": "33000", "m2min": "3.24", "m2max": "12.96", "actual": 11000.0, "perjo": 5500.0, "six": 66000.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-10"}, {"name": "ハローストレージ上尾上平中央", "brand": "ハローストレージ", "addr": "埼玉県上尾市上平中央 二丁目34番8,34番9", "st": "北上尾駅", "walk": "30", "type": "屋内", "pmin": "4700", "pmax": "53600", "m2min": "0.64", "m2max": "10.4", "actual": 7780.0, "perjo": 19693.125, "six": 55780.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-11"}, {"name": "オレンジコンテナ上尾Part2", "brand": "オレンジコンテナ", "addr": "埼玉県上尾市瓦葺1052", "st": "原市駅", "walk": "18", "type": "屋外", "pmin": "7700", "pmax": "19250", "m2min": "2.5", "m2max": "6.6", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-12"}, {"name": "BIG BOX 上尾・日の出店", "brand": "BIG BOX", "addr": "埼玉県上尾市日の出4-567", "st": "原市駅", "walk": "16", "type": "屋外", "pmin": "7150", "pmax": "28600", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-13"}, {"name": "ハローストレージ上尾大谷本郷", "brand": "ハローストレージ", "addr": "埼玉県上尾市大谷本郷字前原238番4,238番5の一部", "st": "上尾駅", "walk": "40", "type": "屋外", "pmin": "7200", "pmax": "30000", "m2min": "2.53", "m2max": "13.38", "actual": 10280.0, "perjo": 6582.450592885376, "six": 73280.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-14"}, {"name": "トランクデイズ　上尾大谷3", "brand": "トランクデイズ", "addr": "埼玉県上尾市大谷本郷877", "st": "上尾駅", "walk": "", "type": "屋外", "pmin": "11000", "pmax": "30800", "m2min": "3.24", "m2max": "12.9", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-15"}, {"name": "ハローコンテナ上尾村", "brand": "ハローコンテナ", "addr": "埼玉県上尾市上尾村784-1", "st": "上尾駅", "walk": "33", "type": "屋外", "pmin": "7200", "pmax": "27450", "m2min": "3.3", "m2max": "12.8", "actual": 7200.0, "perjo": 3534.545454545455, "six": 43200.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-16"}, {"name": "ハローストレージ上尾日の出", "brand": "ハローストレージ", "addr": "埼玉県上尾市日の出三丁目494番", "st": "原市駅", "walk": "20", "type": "屋外", "pmin": "7000", "pmax": "32900", "m2min": "2.53", "m2max": "13.11", "actual": 10080.0, "perjo": 6454.387351778657, "six": 71880.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-17"}, {"name": "ハローストレージ上尾愛宕D", "brand": "ハローストレージ", "addr": "埼玉県上尾市愛宕2-21-6", "st": "上尾駅", "walk": "15", "type": "屋内", "pmin": "7500", "pmax": "27400", "m2min": "1.98", "m2max": "7.42", "actual": 10580.0, "perjo": 8656.363636363638, "six": 75380.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-18"}, {"name": "ハローコンテナ上尾•桶川センター", "brand": "ハローコンテナ", "addr": "埼玉県上尾市上20", "st": "北上尾駅", "walk": "12", "type": "屋外", "pmin": "9900", "pmax": "35200", "m2min": "2.43", "m2max": "12.96", "actual": 9900.0, "perjo": 6600.0, "six": 59400.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-19"}, {"name": "トーリクレンタルボックス 上尾ヤード", "brand": "トーリクレンタルボックス", "addr": "埼玉県上尾市東町1-9-1", "st": "上尾駅", "walk": "15", "type": "屋外", "pmin": "7700", "pmax": "31900", "m2min": "2.99", "m2max": "12.96", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-20"}, {"name": "スペラボ　上尾小敷谷", "brand": "スペラボ", "addr": "埼玉県上尾市大字小敷谷696-2 日建スカイハイツ 102号室", "st": "上尾駅", "walk": "11", "type": "屋内", "pmin": "4900", "pmax": "33900", "m2min": "0.68", "m2max": "6.7", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-21"}, {"name": "ハローストレージ上尾浅間台", "brand": "ハローストレージ", "addr": "埼玉県上尾市浅間台二丁目25番10", "st": "北上尾駅", "walk": "14", "type": "屋外", "pmin": "7000", "pmax": "33800", "m2min": "2.53", "m2max": "13.38", "actual": 10080.0, "perjo": 6454.387351778657, "six": 71880.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-22"}, {"name": "ハローストレージ上尾五番町", "brand": "ハローストレージ", "addr": "埼玉県上尾市五番町14-2", "st": "沼南駅", "walk": "8", "type": "屋外", "pmin": "8100", "pmax": "33800", "m2min": "2.47", "m2max": "13.2", "actual": 11180.0, "perjo": 7332.631578947368, "six": 79580.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-23"}, {"name": "イナバボックス上尾原市店", "brand": "イナバボックス", "addr": "埼玉県上尾市原市1352-1", "st": "上尾駅", "walk": "35", "type": "屋内", "pmin": "3300", "pmax": "12100", "m2min": "0.56", "m2max": "3.38", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-24"}, {"name": "バイクストレージ上尾市本町", "brand": "バイクストレージ", "addr": "埼玉県上尾市本町5-15-19(隣地北側)", "st": "上尾駅", "walk": "9", "type": "屋外", "pmin": "9900", "pmax": "9900", "m2min": "3.23", "m2max": "3.23", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-25"}, {"name": "ハローコンテナ上尾平塚", "brand": "ハローコンテナ", "addr": "埼玉県上尾市平塚", "st": "上尾駅", "walk": "", "type": "屋外", "pmin": "30800", "pmax": "30800", "m2min": "12.96", "m2max": "12.96", "actual": 30800.0, "perjo": 3850.0, "six": 184800.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-26"}, {"name": "バイクストレージ上尾市大谷本郷", "brand": "バイクストレージ", "addr": "埼玉県上尾市大谷本郷917(隣地北側)", "st": "上尾駅", "walk": "22", "type": "屋外", "pmin": "12100", "pmax": "12100", "m2min": "3.23", "m2max": "3.23", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-27"}, {"name": "ハローストレージ上尾", "brand": "ハローストレージ", "addr": "埼玉県上尾市柏座2-7-9", "st": "上尾駅", "walk": "6", "type": "屋内", "pmin": "5900", "pmax": "47200", "m2min": "0.82", "m2max": "11.22", "actual": 8980.0, "perjo": 17740.9756097561, "six": 64180.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-28"}, {"name": "サニーボックス上尾", "brand": "その他", "addr": "埼玉県上尾市緑丘４丁目３－２ベルーフ緑丘", "st": "北上尾駅", "walk": "13", "type": "屋内", "pmin": "3850", "pmax": "20000", "m2min": "0.54", "m2max": "3.8", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-29"}, {"name": "ハローストレージ北上尾", "brand": "ハローストレージ", "addr": "埼玉県上尾市上尾村579", "st": "北上尾駅", "walk": "27", "type": "屋外", "pmin": "6800", "pmax": "32100", "m2min": "2.47", "m2max": "13.2", "actual": 9880.0, "perjo": 6479.999999999999, "six": 70480.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-30"}, {"name": "BIG BOX 上尾・東大宮16号店", "brand": "BIG BOX", "addr": "埼玉県上尾市瓦葺1304-1", "st": "原市駅", "walk": "18", "type": "屋外", "pmin": "6050", "pmax": "28600", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-31"}, {"name": "ハローコンテナ上尾向山", "brand": "ハローコンテナ", "addr": "埼玉県上尾市大字向山4丁目1", "st": "上尾駅", "walk": "", "type": "屋外", "pmin": "9900", "pmax": "33300", "m2min": "2.43", "m2max": "12.96", "actual": 9900.0, "perjo": 6600.0, "six": 59400.0, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-32"}, {"name": "上尾市役所北ルートストレージ", "brand": "その他", "addr": "埼玉県上尾市本町3-2-12", "st": "上尾駅", "walk": "7", "type": "屋内", "pmin": "10120", "pmax": "13750", "m2min": "2.4", "m2max": "3.0", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-33"}, {"name": "BIG BOX 上尾・平塚2号店", "brand": "BIG BOX", "addr": "埼玉県上尾市平塚755-1", "st": "羽貫駅", "walk": "18", "type": "屋外", "pmin": "7040", "pmax": "29700", "m2min": "2.4", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-34"}, {"name": "BIG BOX 上尾・上尾宿店", "brand": "BIG BOX", "addr": "埼玉県上尾市上尾宿2124", "st": "北上尾駅", "walk": "30", "type": "屋外", "pmin": "7700", "pmax": "29700", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-35"}, {"name": "BIG BOX 上尾・東大宮2号店", "brand": "BIG BOX", "addr": "埼玉県上尾市瓦葺2926", "st": "東大宮駅", "walk": "21", "type": "屋外", "pmin": "7150", "pmax": "27500", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-36"}, {"name": "コンテナ上尾第二（上尾市・緑丘）", "brand": "その他", "addr": "埼玉県上尾市緑丘2-12", "st": "北上尾駅", "walk": "10", "type": "屋外", "pmin": "6600", "pmax": "33000", "m2min": "2.6", "m2max": "13.2", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-37"}, {"name": "BIG BOX 上尾・原市店", "brand": "BIG BOX", "addr": "埼玉県上尾市原市426-2", "st": "原市駅", "walk": "5", "type": "屋外", "pmin": "7040", "pmax": "27500", "m2min": "2.4", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-38"}, {"name": "BIG BOX 上尾・原市2号店", "brand": "BIG BOX", "addr": "埼玉県上尾市原市1231-1", "st": "沼南駅", "walk": "13", "type": "屋外", "pmin": "5500", "pmax": "25300", "m2min": "2.0", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-39"}, {"name": "BIG BOX 上尾・瓦葺店", "brand": "BIG BOX", "addr": "埼玉県上尾市瓦葺1729-1", "st": "東大宮駅", "walk": "13", "type": "屋外", "pmin": "7040", "pmax": "30250", "m2min": "2.0", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-40"}, {"name": "BIG BOX 上尾・弁財2丁目店", "brand": "BIG BOX", "addr": "埼玉県上尾市弁財2-9-51", "st": "上尾駅", "walk": "18", "type": "屋外", "pmin": "7700", "pmax": "26400", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-41"}, {"name": "BIG BOX 上尾・上野店", "brand": "BIG BOX", "addr": "埼玉県上尾市上野34-1", "st": "上尾駅", "walk": "48", "type": "屋外", "pmin": "6600", "pmax": "25300", "m2min": "2.30", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-42"}, {"name": "BIG BOX 上尾・平塚店", "brand": "BIG BOX", "addr": "埼玉県上尾市平塚1948-1", "st": "志久駅", "walk": "27", "type": "屋外", "pmin": "6380", "pmax": "31900", "m2min": "2.4", "m2max": "13.4", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-43"}, {"name": "BIG BOX 上尾・浅間台3丁目2号店", "brand": "BIG BOX", "addr": "埼玉県上尾市浅間台3-1-1", "st": "上尾駅", "walk": "20", "type": "屋外", "pmin": "8800", "pmax": "30800", "m2min": "2.4", "m2max": "13.5", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-44"}, {"name": "スペラボ　ショーサンプラザ上尾1号", "brand": "スペラボ", "addr": "埼玉県上尾市谷津2-1-1 ショーサンプラザ上尾 4F", "st": "上尾駅", "walk": "1", "type": "屋内", "pmin": "3900", "pmax": "27900", "m2min": "0.34", "m2max": "4.59", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-45"}, {"name": "上尾市富士見ルートストレージ", "brand": "その他", "addr": "埼玉県上尾市富士見2-1-20", "st": "上尾駅", "walk": "10", "type": "屋内", "pmin": "4950", "pmax": "11000", "m2min": "1.3", "m2max": "3.0", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-46"}, {"name": "BIG BOX 上尾・中分1丁目店", "brand": "BIG BOX", "addr": "埼玉県上尾市中分1-26-17", "st": "北上尾駅", "walk": "30", "type": "屋外", "pmin": "7700", "pmax": "27500", "m2min": "2.4", "m2max": "13.5", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-47"}, {"name": "ドッとあ～るコンテナ上尾水上公園", "brand": "ドッとあ～るコンテナ", "addr": "埼玉県上尾市上尾下906-1", "st": "沼南駅", "walk": "19", "type": "屋外", "pmin": "6600", "pmax": "31900", "m2min": "2.07", "m2max": "13.34", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/ageo-city/", "slug": "facility-ageo-48"}];
+var JO=1.62, cmp=[];
+function yen(n){return n==null?"—":Math.round(n).toLocaleString()+"円";}
+function jo(m2){return m2? (Math.round(m2/JO*10)/10)+"帖":"—";}
+function render(){
+ var brand=document.getElementById('fBrand').value, type=document.getElementById('fType').value,
+ walkOnly=document.getElementById('fWalk').checked, kw=document.getElementById('fKw').value.trim(),
+ sort=document.getElementById('fSort').value;
+ var list=DATA.filter(function(d){
+   if(brand&&d.brand!==brand)return false;
+   if(type&&d.type!==type)return false;
+   if(walkOnly&&!(d.walk!==""&&+d.walk<=10))return false;
+   if(kw&&((d.name+d.addr+d.st+d.brand).indexOf(kw)<0))return false;
+   return true;});
+ list.sort(function(a,b){
+   function v(d){ if(sort==="actual")return d.actual; if(sort==="perjo")return d.perjo; if(sort==="six")return d.six;
+     if(sort==="size")return d.m2max?-+d.m2max:null; if(sort==="walk")return d.walk===""?null:+d.walk; return d.actual; }
+   var x=v(a),y=v(b); if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1; return x-y;});
+ document.getElementById('cards').innerHTML=list.map(function(d,i){
+   return '<div class="card"><h3>'+(i+1)+'. '+d.name+'</h3>'
+   +'<div class="meta">'+d.brand+(d.type?'｜'+d.type+'型':'')+'｜'+d.addr+'<br>'
+   +(d.st?d.st+(d.walk?' 徒歩'+d.walk+'分':''):'')+'</div>'
+   +'<div class="nums">'
+   +'<span class="num">実払い額（月・目安）<b>'+yen(d.actual)+'</b></span>'
+   +'<span class="num">料金幅<b>'+yen(d.pmin?+d.pmin:null)+'〜'+yen(d.pmax?+d.pmax:null)+'</b></span>'
+   +'<span class="num">1帖単価<b>'+yen(d.perjo)+'</b></span>'
+   +'<span class="num">6ヶ月総額（目安）<b>'+yen(d.six)+'</b></span>'
+   +'<span class="num">広さ<b>'+(d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡（'+jo(d.m2max?+d.m2max:null)+'まで）</b></span>'
+   +'</div>'
+   +'<label><input type="checkbox" class="cmpbox" data-slug="'+d.slug+'" '+(cmp.indexOf(d.slug)>=0?'checked':'')+'> 比較に入れる</label> '
+   +'<a href="'+d.slug+'.html">施設の詳細を見る</a> '
+   +'<a href="'+d.src+'" target="_blank" rel="noopener">出典</a></div>';}).join('') || '<p>条件に合う施設がありません。</p>';
+ document.querySelectorAll('.cmpbox').forEach(function(b){b.addEventListener('change',function(){
+   if(b.checked){ if(cmp.length>=3){alert('比較は最大3施設までです');b.checked=false;return;} cmp.push(b.dataset.slug); }
+   else cmp=cmp.filter(function(s){return s!==b.dataset.slug;}); });});
+}
+['fBrand','fType','fSort','fWalk','fKw'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('clearCompare').addEventListener('click',function(){cmp=[];document.getElementById('drawer').innerHTML='';render();});
+document.getElementById('openCompare').addEventListener('click',function(){
+ if(!cmp.length){alert('比較に入れる施設を選んでください');return;}
+ var sel=DATA.filter(function(d){return cmp.indexOf(d.slug)>=0;});
+ var rows=[['施設名'].concat(sel.map(function(d){return d.name;})),
+ ['実払い額（月・目安）'].concat(sel.map(function(d){return yen(d.actual);})),
+ ['料金幅'].concat(sel.map(function(d){return yen(+d.pmin)+'〜'+yen(+d.pmax);})),
+ ['1帖単価'].concat(sel.map(function(d){return yen(d.perjo);})),
+ ['6ヶ月総額（目安）'].concat(sel.map(function(d){return yen(d.six);})),
+ ['広さ'].concat(sel.map(function(d){return (d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡';})),
+ ['最寄り駅'].concat(sel.map(function(d){return d.st+(d.walk?' 徒歩'+d.walk+'分':'');})),
+ ['住所'].concat(sel.map(function(d){return d.addr;}))];
+ document.getElementById('drawer').innerHTML='<h3>比較表</h3><table>'+rows.map(function(r){return '<tr>'+r.map(function(c,j){return j===0?'<th>'+c+'</th>':'<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+});
+render();
+</script>
+
+<footer><div class="wrap">
+<p>料金は税込表示。1帖＝1.62㎡で換算した目安です。実払い額・6ヶ月総額はブランド標準の費目で試算した目安で、実際の金額は区画・キャンペーンで変わります。空き状況・料金は変わるため、契約前に必ず各社の公式サイトで最新の見積もりを確認してください。掲載順位は実払い額等の客観条件のみで決めています（PR）。</p>
+<p>運営: くらべ倉庫</p>
+</div></footer></body></html>

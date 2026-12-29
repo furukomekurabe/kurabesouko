@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深谷市のトランクルーム比較｜くらべ倉庫</title>
+<meta name="description" content="深谷市のトランクルーム10施設を実払い額・1帖単価・6ヶ月総額で比較。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#21312a;background:#f4f7f4;line-height:1.6}
+a{color:#2e7d46}
+header{background:#2e7d46;color:#fff;padding:18px 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;color:#fff;text-decoration:none}
+header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{padding:16px 0 8px}
+.block{background:#fff;border:1px solid #dbe5dc;border-radius:10px;padding:16px;margin:0 0 16px}
+h1{font-size:22px;margin:0}
+h2{font-size:18px;border-left:5px solid #3e7c4f;padding-left:8px;margin:4px 0 10px}
+h3{font-size:15px;margin:12px 0 6px}
+.note{font-size:12px;color:#5a6b5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.citycard{display:block;background:#eef4ee;border:1px solid #cfe0d2;border-radius:10px;padding:12px;text-decoration:none;color:#21312a}
+.citycard b{font-size:16px;color:#2e7d46}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;font-size:14px}
+.filters label{display:flex;flex-direction:column;gap:2px}
+select,input[type=text]{font-size:16px;padding:6px;border:1px solid #b9cbbc;border-radius:6px;background:#fff}
+.card{border:1px solid #dbe5dc;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.card h3{margin:0 0 4px;font-size:16px}
+.meta{font-size:13px;color:#43564a}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.num{background:#eef4ee;border-radius:8px;padding:6px 10px;font-size:13px}
+.num b{display:block;font-size:16px;color:#2e7d46}
+table{border-collapse:collapse;width:100%;font-size:13px;overflow-x:auto;display:block}
+th,td{border:1px solid #dbe5dc;padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#eef4ee}
+.btn{display:inline-block;background:#2e7d46;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.sub{background:#fff;color:#2e7d46;border:1px solid #2e7d46}
+footer{background:#e8efe9;color:#43564a;font-size:12px;padding:16px 0;margin-top:8px}
+iframe.map{width:100%;height:300px;border:0;border-radius:10px}
+img.aff{max-width:100%;height:auto}
+@media(max-width:640px){h1{font-size:19px}.nums{gap:6px}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="index.html">くらべ倉庫</a>
+<p>トランクルーム・レンタル収納を「実払い額」で比べる比較サイト（埼玉県）</p></div></header>
+<main class="wrap">
+<section class="block"><h1>深谷市のトランクルーム比較（10施設）</h1>
+<p class="note">実払い額は「料金下限＋ブランド標準の月額費目」の試算です。試算できないブランドは料金幅のみ表示します。最終確認日: 2026-12-29（出典: JAPANトランクルーム各市ページ等）</p>
+<p><a href="index.html">← 埼玉県トップへ</a></p>
+<div class="filters">
+<label>ブランド<select id="fBrand"><option value="">すべて</option><option>その他</option><option>オレンジコンテナ</option><option>トランクデイズ</option><option>ハローストレージ</option><option>収納PiT</option><option>押入れ産業</option></select></label>
+<label>屋内/屋外<select id="fType"><option value="">すべて</option><option>屋内</option><option>屋外</option></select></label>
+<label>並び替え<select id="fSort">
+<option value="actual">実払い額が安い順</option>
+<option value="perjo">1帖単価が安い順</option>
+<option value="six">6ヶ月総額が安い順</option>
+<option value="size">広い区画がある順</option>
+<option value="walk">駅から近い順</option>
+</select></label>
+<label><span>駅徒歩10分以内</span><input type="checkbox" id="fWalk"></label>
+<label><span>キーワード</span><input type="text" id="fKw" placeholder="施設名・住所・駅"></label>
+</div>
+<div id="cards"></div>
+<div style="margin:12px 0"><button class="btn" id="openCompare" type="button">比較表を見る（最大3施設）</button>
+<button class="btn sub" id="clearCompare" type="button">比較をクリア</button></div>
+<div id="drawer"></div>
+</section></main>
+<script>
+var DATA=[{"name": "ルームマートコンテナ深谷田所町", "brand": "その他", "addr": "埼玉県深谷市田所町1120-1、1120‐2", "st": "深谷駅", "walk": "12", "type": "屋外", "pmin": "10600", "pmax": "10600", "m2min": "3.88", "m2max": "3.88", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-1"}, {"name": "収納PiT　深谷駅東店", "brand": "収納PiT", "addr": "埼玉県深谷市原郷2149-2 レジデンスTM 2階", "st": "深谷駅", "walk": "24", "type": "屋内", "pmin": "4730", "pmax": "11990", "m2min": "0.81", "m2max": "4.21", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-2"}, {"name": "ハローストレージ深谷上柴町東（旧名:深谷）", "brand": "ハローストレージ", "addr": "埼玉県深谷市上柴町東5-5-5", "st": "深谷駅", "walk": "30", "type": "屋外", "pmin": "8400", "pmax": "30300", "m2min": "1.98", "m2max": "13.2", "actual": 11480.0, "perjo": 9392.727272727274, "six": 81680.0, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-3"}, {"name": "ハローストレージ深谷稲荷町（旧名:深谷2）", "brand": "ハローストレージ", "addr": "埼玉県深谷市稲荷町1-5-5", "st": "深谷駅", "walk": "12", "type": "屋外", "pmin": "6500", "pmax": "26200", "m2min": "2.47", "m2max": "13.2", "actual": 9580.0, "perjo": 6283.23886639676, "six": 68380.0, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-4"}, {"name": "オレンジコンテナ深谷東大沼", "brand": "オレンジコンテナ", "addr": "埼玉県深谷市東大沼320-3", "st": "深谷駅", "walk": "15", "type": "屋外", "pmin": "6600", "pmax": "16500", "m2min": "2.5", "m2max": "6.6", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-5"}, {"name": "ハローストレージ深谷市役所西", "brand": "ハローストレージ", "addr": "埼玉県深谷市深谷町7-38", "st": "深谷駅", "walk": "12", "type": "屋外", "pmin": "5800", "pmax": "26400", "m2min": "2.48", "m2max": "13.2", "actual": 8880.0, "perjo": 5800.645161290323, "six": 63480.0, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-6"}, {"name": "トランクデイズ　深谷国済寺", "brand": "トランクデイズ", "addr": "埼玉県深谷市国済寺", "st": "深谷駅", "walk": "19", "type": "屋外", "pmin": "8800", "pmax": "29700", "m2min": "3.24", "m2max": "12.96", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-7"}, {"name": "トランクデイズ　深谷上野台", "brand": "トランクデイズ", "addr": "埼玉県深谷市上野台2964", "st": "深谷駅", "walk": "20", "type": "屋外", "pmin": "7150", "pmax": "31900", "m2min": "2.43", "m2max": "12.9", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-8"}, {"name": "押入れ産業 深谷常盤店", "brand": "押入れ産業", "addr": "埼玉県深谷市常盤町1", "st": "深谷駅", "walk": "", "type": "屋内", "pmin": "9900", "pmax": "19800", "m2min": "1.56", "m2max": "3.7", "actual": null, "perjo": null, "six": null, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-9"}, {"name": "ハローストレージ深谷東方町", "brand": "ハローストレージ", "addr": "埼玉県深谷市東方町一丁目1-4", "st": "籠原駅", "walk": "39", "type": "屋外", "pmin": "4900", "pmax": "25300", "m2min": "1.94", "m2max": "12.96", "actual": 7980.0, "perjo": 6663.711340206186, "six": 57180.0, "src": "https://www.japantrunkroom.com/saitama/fukaya-city/", "slug": "facility-fukaya-10"}];
+var JO=1.62, cmp=[];
+function yen(n){return n==null?"—":Math.round(n).toLocaleString()+"円";}
+function jo(m2){return m2? (Math.round(m2/JO*10)/10)+"帖":"—";}
+function render(){
+ var brand=document.getElementById('fBrand').value, type=document.getElementById('fType').value,
+ walkOnly=document.getElementById('fWalk').checked, kw=document.getElementById('fKw').value.trim(),
+ sort=document.getElementById('fSort').value;
+ var list=DATA.filter(function(d){
+   if(brand&&d.brand!==brand)return false;
+   if(type&&d.type!==type)return false;
+   if(walkOnly&&!(d.walk!==""&&+d.walk<=10))return false;
+   if(kw&&((d.name+d.addr+d.st+d.brand).indexOf(kw)<0))return false;
+   return true;});
+ list.sort(function(a,b){
+   function v(d){ if(sort==="actual")return d.actual; if(sort==="perjo")return d.perjo; if(sort==="six")return d.six;
+     if(sort==="size")return d.m2max?-+d.m2max:null; if(sort==="walk")return d.walk===""?null:+d.walk; return d.actual; }
+   var x=v(a),y=v(b); if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1; return x-y;});
+ document.getElementById('cards').innerHTML=list.map(function(d,i){
+   return '<div class="card"><h3>'+(i+1)+'. '+d.name+'</h3>'
+   +'<div class="meta">'+d.brand+(d.type?'｜'+d.type+'型':'')+'｜'+d.addr+'<br>'
+   +(d.st?d.st+(d.walk?' 徒歩'+d.walk+'分':''):'')+'</div>'
+   +'<div class="nums">'
+   +'<span class="num">実払い額（月・目安）<b>'+yen(d.actual)+'</b></span>'
+   +'<span class="num">料金幅<b>'+yen(d.pmin?+d.pmin:null)+'〜'+yen(d.pmax?+d.pmax:null)+'</b></span>'
+   +'<span class="num">1帖単価<b>'+yen(d.perjo)+'</b></span>'
+   +'<span class="num">6ヶ月総額（目安）<b>'+yen(d.six)+'</b></span>'
+   +'<span class="num">広さ<b>'+(d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡（'+jo(d.m2max?+d.m2max:null)+'まで）</b></span>'
+   +'</div>'
+   +'<label><input type="checkbox" class="cmpbox" data-slug="'+d.slug+'" '+(cmp.indexOf(d.slug)>=0?'checked':'')+'> 比較に入れる</label> '
+   +'<a href="'+d.slug+'.html">施設の詳細を見る</a> '
+   +'<a href="'+d.src+'" target="_blank" rel="noopener">出典</a></div>';}).join('') || '<p>条件に合う施設がありません。</p>';
+ document.querySelectorAll('.cmpbox').forEach(function(b){b.addEventListener('change',function(){
+   if(b.checked){ if(cmp.length>=3){alert('比較は最大3施設までです');b.checked=false;return;} cmp.push(b.dataset.slug); }
+   else cmp=cmp.filter(function(s){return s!==b.dataset.slug;}); });});
+}
+['fBrand','fType','fSort','fWalk','fKw'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('clearCompare').addEventListener('click',function(){cmp=[];document.getElementById('drawer').innerHTML='';render();});
+document.getElementById('openCompare').addEventListener('click',function(){
+ if(!cmp.length){alert('比較に入れる施設を選んでください');return;}
+ var sel=DATA.filter(function(d){return cmp.indexOf(d.slug)>=0;});
+ var rows=[['施設名'].concat(sel.map(function(d){return d.name;})),
+ ['実払い額（月・目安）'].concat(sel.map(function(d){return yen(d.actual);})),
+ ['料金幅'].concat(sel.map(function(d){return yen(+d.pmin)+'〜'+yen(+d.pmax);})),
+ ['1帖単価'].concat(sel.map(function(d){return yen(d.perjo);})),
+ ['6ヶ月総額（目安）'].concat(sel.map(function(d){return yen(d.six);})),
+ ['広さ'].concat(sel.map(function(d){return (d.m2min||'—')+'〜'+(d.m2max||'—')+'㎡';})),
+ ['最寄り駅'].concat(sel.map(function(d){return d.st+(d.walk?' 徒歩'+d.walk+'分':'');})),
+ ['住所'].concat(sel.map(function(d){return d.addr;}))];
+ document.getElementById('drawer').innerHTML='<h3>比較表</h3><table>'+rows.map(function(r){return '<tr>'+r.map(function(c,j){return j===0?'<th>'+c+'</th>':'<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+});
+render();
+</script>
+
+<footer><div class="wrap">
+<p>料金は税込表示。1帖＝1.62㎡で換算した目安です。実払い額・6ヶ月総額はブランド標準の費目で試算した目安で、実際の金額は区画・キャンペーンで変わります。空き状況・料金は変わるため、契約前に必ず各社の公式サイトで最新の見積もりを確認してください。掲載順位は実払い額等の客観条件のみで決めています（PR）。</p>
+<p>運営: くらべ倉庫</p>
+</div></footer></body></html>
